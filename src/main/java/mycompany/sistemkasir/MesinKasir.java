@@ -1,15 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package mycompany.sistemkasir;
+
+import java.io.Serializable;
 
 /**
  *
  * @author Fajri Ramadhan
  */
+public class MesinKasir implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-public class MesinKasir {
     private String kodeMesin;
 
     public MesinKasir(String kodeMesin) {

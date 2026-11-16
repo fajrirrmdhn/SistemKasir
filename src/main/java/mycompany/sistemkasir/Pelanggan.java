@@ -8,8 +8,11 @@ package mycompany.sistemkasir;
  *
  * @author Fajri Ramadhan
  */
+import java.io.Serializable;
 
-public class Pelanggan {
+public class Pelanggan implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String idPelanggan;
     private String namaPelanggan;
 

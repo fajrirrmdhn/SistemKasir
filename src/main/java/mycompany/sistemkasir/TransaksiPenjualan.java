@@ -4,11 +4,13 @@
  */
 package mycompany.sistemkasir;
 
+import java.io.FileWriter;
+import java.io.IOException;
+
 /**
  *
  * @author Fajri Ramadhan
  */
-
 public class TransaksiPenjualan {
     public static void prosesTransaksi(Pelanggan pelanggan, Produk produk, int jumlah) throws Exception {
         if (jumlah <= 0) {
@@ -32,6 +34,19 @@ public class TransaksiPenjualan {
         System.out.println("Total Bayar   : Rp " + total);
         System.out.println("Sisa Stok     : " + produk.getStok());
         System.out.println("Status        : Transaksi Berhasil!");
-        System.out.println("==================================");
+        System.out.println();
+
+        try {
+            FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true);
+            String log = "Pelanggan: " + pelanggan.getNamaPelanggan() + " (" + pelanggan.getIdPelanggan() + ")"
+                    + " | Produk: " + produk.getNama()
+                    + " | Jumlah: " + jumlah
+                    + " | Total: Rp " + total + "\n";
+            pipaTulis.write(log);
+            pipaTulis.close();
+            System.out.println("-> Riwayat transaksi berhasil dicatat ke 'log_transaksi.txt'.");
+        } catch (IOException e) {
+            System.out.println("Peringatan: Gagal menulis log transaksi ke file. " + e.getMessage());
+        }
     }
 }

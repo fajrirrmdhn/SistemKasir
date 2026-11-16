@@ -7,28 +7,30 @@ public class SistemKasir {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // Delegasi Pengelolaan Data ke Class Toko
         Toko tokoSaya = new Toko("Toko Wak Rusdi");
         tokoSaya.bukaToko();
 
-        // Initial Dummy Data (3-5 Produk, 2-3 Pelanggan)
-        try {
-            tokoSaya.tambahProduk(new ProdukMakanan("Indomie", 3000, 50, "2026-12-31"));
-            tokoSaya.tambahProduk(new ProdukMakanan("Susu UHT", 7000, 20, "2026-08-15"));
-            tokoSaya.tambahProduk(new ProdukElektronik("Mouse Wireless", 150000, 10, "1 Tahun"));
-            tokoSaya.tambahProduk(new ProdukElektronik("Keyboard Mechanical", 450000, 5, "2 Tahun"));
+        boolean dataTersedia = tokoSaya.muatDataDariFile();
 
-            tokoSaya.tambahPelanggan(new Pelanggan("CUST001", "Perrel L Brown"));
-            tokoSaya.tambahPelanggan(new Pelanggan("CUST002", "Brandon Currington"));
-            tokoSaya.tambahPelanggan(new Pelanggan("CUST003", "Michael Willis Heard"));
-        } catch (Exception e) {
-            System.out.println("Error Inisialisasi Data: " + e.getMessage());
+        if (!dataTersedia) {
+            try {
+                tokoSaya.tambahProduk(new ProdukMakanan("Indomie", 3000, 50, "2026-12-31"));
+                tokoSaya.tambahProduk(new ProdukMakanan("Susu UHT", 7000, 20, "2026-08-15"));
+                tokoSaya.tambahProduk(new ProdukElektronik("Mouse Wireless", 150000, 10, "1 Tahun"));
+                tokoSaya.tambahProduk(new ProdukElektronik("Keyboard Mechanical", 450000, 5, "2 Tahun"));
+
+                tokoSaya.tambahPelanggan(new Pelanggan("CUST001", "Perrel L Brown"));
+                tokoSaya.tambahPelanggan(new Pelanggan("CUST002", "Brandon Currington"));
+                tokoSaya.tambahPelanggan(new Pelanggan("CUST003", "Michael Willis Heard"));
+            } catch (Exception e) {
+                System.out.println("Error Inisialisasi Data: " + e.getMessage());
+            }
         }
 
         boolean isRunning = true;
 
         while (isRunning) {
-            System.out.println("==================================");
+            System.out.println("\n==================================");
             System.out.println("MENU UTAMA SISTEM KASIR");
             System.out.println("1. Tambah Produk Baru");
             System.out.println("2. Lihat Daftar Produk");
@@ -36,8 +38,11 @@ public class SistemKasir {
             System.out.println("4. Manajemen Pelanggan");
             System.out.println("5. Transaksi Pembelian");
             System.out.println("6. Retur Barang");
-            System.out.println("7. Keluar");
-            System.out.print("Pilih Opsi (1-7): ");
+            System.out.println("7. Baca File Log Transaksi");
+            System.out.println("8. Simpan Data ke File");
+            System.out.println("9. Muat Data dari File");
+            System.out.println("10. Simpan & Keluar");
+            System.out.print("Pilih Opsi (1-10): ");
 
             try {
                 int opsi = scanner.nextInt();
@@ -155,6 +160,20 @@ public class SistemKasir {
                     }
 
                     case 7 -> {
+                        tokoSaya.bacaLogTransaksi();
+                    }
+
+                    case 8 -> {
+                        tokoSaya.simpanDataKeFile();
+                    }
+
+                    case 9 -> {
+                        tokoSaya.muatDataDariFile();
+                    }
+
+                    case 10 -> {
+                        System.out.println("Menyimpan sesi ke database internal...");
+                        tokoSaya.simpanDataKeFile();
                         System.out.println("Terima kasih telah menggunakan Sistem Kasir!");
                         isRunning = false;
                     }

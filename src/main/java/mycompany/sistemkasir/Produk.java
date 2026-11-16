@@ -8,8 +8,11 @@ package mycompany.sistemkasir;
  *
  * @author Fajri Ramadhan
  */
-public abstract class Produk {
-    //encapsulation
+import java.io.Serializable;
+
+public abstract class Produk implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String namaProduk;
     private int hargaProduk;
     private int stok;
@@ -41,7 +44,7 @@ public abstract class Produk {
     }
     
     public void setStok(int stok){
-        this.stok =  stok;
+        this.stok = stok;
     }
     
     public void tampilkanInfo(){

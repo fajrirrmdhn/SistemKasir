@@ -4,19 +4,18 @@
  */
 package mycompany.sistemkasir;
 
+import java.io.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Scanner;
+
 /**
  *
  * @author Fajri Ramadhan
  */
-
-import java.util.ArrayList;
-import java.util.HashMap;
-
 public class Toko {
     private String namaToko;
-
     private MesinKasir mesinKasirUtama;
-
     private ArrayList<Produk> daftarProduk;
     private HashMap<String, Pelanggan> dataPelanggan;
 
@@ -88,5 +87,63 @@ public class Toko {
 
     public Pelanggan getPelanggan(String id) {
         return dataPelanggan.get(id);
+    }
+ 
+    public void simpanDataKeFile() {
+        try {
+            FileOutputStream fileKeluar = new FileOutputStream("data_toko.dat");
+            ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
+
+            mesinPembeku.writeObject(this.daftarProduk);
+            mesinPembeku.writeObject(this.dataPelanggan);
+
+            mesinPembeku.close();
+            System.out.println("-> [SYSTEM LOG] Seluruh data produk & pelanggan berhasil disimpan (Serialization) ke dalam 'data_toko.dat'!");
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public boolean muatDataDariFile() {
+        try {
+            File cekFile = new File("data_toko.dat");
+            if (!cekFile.exists()) {
+                System.out.println("-> [SYSTEM LOG] File 'data_toko.dat' belum ditemukan. Memuat data awal default...");
+                return false;
+            }
+
+            FileInputStream fileMasuk = new FileInputStream(cekFile);
+            ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
+
+            this.daftarProduk = (ArrayList<Produk>) mesinPembangkit.readObject();
+            this.dataPelanggan = (HashMap<String, Pelanggan>) mesinPembangkit.readObject();
+
+            mesinPembangkit.close();
+            System.out.println("-> [SYSTEM LOG] Data sistem berhasil dimuat ulang (Deserialization) dari 'data_toko.dat'!");
+            return true;
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public void bacaLogTransaksi() {
+        System.out.println("\n=== RIWAYAT LOG TRANSAKSI (log_transaksi.txt) ===");
+        try {
+            File fileLog = new File("log_transaksi.txt");
+            if (!fileLog.exists()) {
+                System.out.println("Belum ada log transaksi yang tercatat.");
+                return;
+            }
+
+            Scanner mesinBaca = new Scanner(fileLog);
+            while (mesinBaca.hasNextLine()) {
+                System.out.println(mesinBaca.nextLine());
+            }
+            mesinBaca.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Gagal membuka file log: " + e.getMessage());
+        }
     }
 }
