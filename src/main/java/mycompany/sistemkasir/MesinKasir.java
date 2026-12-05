@@ -2,10 +2,6 @@ package mycompany.sistemkasir;
 
 import java.io.Serializable;
 
-/**
- *
- * @author Fajri Ramadhan
- */
 public class MesinKasir implements Serializable {
     private static final long serialVersionUID = 1L;
 

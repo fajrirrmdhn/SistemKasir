@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package mycompany.sistemkasir;
 
 import java.io.*;
@@ -9,10 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
-/**
- *
- * @author Fajri Ramadhan
- */
 public class Toko {
     private String namaToko;
     private MesinKasir mesinKasirUtama;
@@ -24,6 +16,14 @@ public class Toko {
         this.mesinKasirUtama = new MesinKasir("POS-01");
         this.daftarProduk = new ArrayList<>();
         this.dataPelanggan = new HashMap<>();
+    }
+
+    public String getNamaToko() {
+        return namaToko;
+    }
+
+    public String getKodeMesin() {
+        return mesinKasirUtama.getKodeMesin();
     }
 
     public void bukaToko() {
@@ -64,6 +64,10 @@ public class Toko {
         return daftarProduk.size();
     }
 
+    public int getJumlahPelanggan() {
+        return dataPelanggan.size();
+    }
+
     public void tambahPelanggan(Pelanggan p) {
         dataPelanggan.put(p.getIdPelanggan(), p);
         System.out.println("Berhasil menambahkan pelanggan baru!");
@@ -88,7 +92,92 @@ public class Toko {
     public Pelanggan getPelanggan(String id) {
         return dataPelanggan.get(id);
     }
- 
+
+    // ==================== METHOD HELPER GUI JAVAFX ====================
+
+    public String getDaftarProdukTeks() {
+        if (daftarProduk.isEmpty()) {
+            return "Belum ada produk yang tersimpan di " + namaToko + ".";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== DAFTAR PRODUK ").append(namaToko.toUpperCase()).append(" ===\n\n");
+        for (int i = 0; i < daftarProduk.size(); i++) {
+            sb.append("[ No. ").append(i + 1).append(" ] ")
+              .append(daftarProduk.get(i).getInfoTeks())
+              .append("\n--------------------------------------------\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariProdukTeks(String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return getDaftarProdukTeks();
+        }
+        String kata = keyword.trim().toLowerCase();
+        StringBuilder sb = new StringBuilder();
+        int jumlahKetemu = 0;
+
+        sb.append("=== HASIL PENCARIAN: \"").append(keyword.trim()).append("\" ===\n\n");
+        for (int i = 0; i < daftarProduk.size(); i++) {
+            Produk p = daftarProduk.get(i);
+            boolean cocokNama = p.getNama().toLowerCase().contains(kata);
+            boolean cocokJenis = (p instanceof ProdukMakanan && "makanan".contains(kata))
+                              || (p instanceof ProdukElektronik && "elektronik".contains(kata));
+
+            if (cocokNama || cocokJenis) {
+                jumlahKetemu++;
+                sb.append("[ No. ").append(i + 1).append(" ] ")
+                  .append(p.getInfoTeks())
+                  .append("\n--------------------------------------------\n");
+            }
+        }
+
+        if (jumlahKetemu == 0) {
+            return "Produk dengan kata kunci \"" + keyword.trim() + "\" tidak ditemukan.";
+        }
+        return sb.toString();
+    }
+
+    public String getDaftarPelangganTeks() {
+        if (dataPelanggan.isEmpty()) {
+            return "Belum ada pelanggan terdaftar.";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== DAFTAR PELANGGAN TERDAFTAR (Total: ")
+          .append(dataPelanggan.size()).append(") ===\n\n");
+        int no = 1;
+        for (Pelanggan p : dataPelanggan.values()) {
+            sb.append(no++).append(". ID: ").append(p.getIdPelanggan())
+              .append(" | Nama: ").append(p.getNamaPelanggan()).append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String getLogTransaksiTeks() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== RIWAYAT LOG TRANSAKSI (log_transaksi.txt) ===\n\n");
+        try {
+            File fileLog = new File("log_transaksi.txt");
+            if (!fileLog.exists()) {
+                return sb.append("Belum ada log transaksi yang tercatat.").toString();
+            }
+            Scanner mesinBaca = new Scanner(fileLog);
+            int baris = 0;
+            while (mesinBaca.hasNextLine()) {
+                sb.append(++baris).append(". ").append(mesinBaca.nextLine()).append("\n");
+            }
+            mesinBaca.close();
+            if (baris == 0) {
+                sb.append("File log masih kosong.");
+            }
+        } catch (FileNotFoundException e) {
+            sb.append("Gagal membuka file log: ").append(e.getMessage());
+        }
+        return sb.toString();
+    }
+
+    // ==================== FILE I/O SERIALIZATION ====================
+
     public void simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("data_toko.dat");
@@ -146,4 +235,5 @@ public class Toko {
             System.out.println("Gagal membuka file log: " + e.getMessage());
         }
     }
+
 }

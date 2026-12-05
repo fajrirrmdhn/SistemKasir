@@ -7,12 +7,15 @@ package mycompany.sistemkasir;
 import java.io.FileWriter;
 import java.io.IOException;
 
-/**
- *
- * @author Fajri Ramadhan
- */
 public class TransaksiPenjualan {
+
     public static void prosesTransaksi(Pelanggan pelanggan, Produk produk, int jumlah) throws Exception {
+        String struk = prosesTransaksiGUI(pelanggan, produk, jumlah);
+        System.out.println(struk);
+    }
+
+    // Method helper GUI yang mengembalikan struk sebagai String
+    public static String prosesTransaksiGUI(Pelanggan pelanggan, Produk produk, int jumlah) throws Exception {
         if (jumlah <= 0) {
             throw new Exception("Jumlah barang harus lebih dari 0!");
         }
@@ -23,18 +26,19 @@ public class TransaksiPenjualan {
         int total = produk.getHarga() * jumlah;
         produk.setStok(produk.getStok() - jumlah);
 
-        System.out.println("\n==================================");
-        System.out.println("        STRUK TRANSAKSI           ");
-        System.out.println("==================================");
-        System.out.println("ID Pelanggan  : " + pelanggan.getIdPelanggan());
-        System.out.println("Nama Pelanggan: " + pelanggan.getNamaPelanggan());
-        System.out.println("Item Dibeli   : " + produk.getNama());
-        System.out.println("Harga Satuan  : Rp " + produk.getHarga());
-        System.out.println("Jumlah Beli   : " + jumlah);
-        System.out.println("Total Bayar   : Rp " + total);
-        System.out.println("Sisa Stok     : " + produk.getStok());
-        System.out.println("Status        : Transaksi Berhasil!");
-        System.out.println();
+        StringBuilder struk = new StringBuilder();
+        struk.append("==========================================\n")
+             .append("             STRUK TRANSAKSI              \n")
+             .append("==========================================\n")
+             .append("ID Pelanggan   : ").append(pelanggan.getIdPelanggan()).append("\n")
+             .append("Nama Pelanggan : ").append(pelanggan.getNamaPelanggan()).append("\n")
+             .append("Item Dibeli    : ").append(produk.getNama()).append("\n")
+             .append("Harga Satuan   : Rp ").append(produk.getHarga()).append("\n")
+             .append("Jumlah Beli    : ").append(jumlah).append("\n")
+             .append("Total Bayar    : Rp ").append(total).append("\n")
+             .append("Sisa Stok      : ").append(produk.getStok()).append("\n")
+             .append("Status         : Transaksi Berhasil!\n")
+             .append("==========================================\n");
 
         try {
             FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true);
@@ -44,9 +48,12 @@ public class TransaksiPenjualan {
                     + " | Total: Rp " + total + "\n";
             pipaTulis.write(log);
             pipaTulis.close();
-            System.out.println("-> Riwayat transaksi berhasil dicatat ke 'log_transaksi.txt'.");
+            struk.append("-> Riwayat transaksi berhasil dicatat ke 'log_transaksi.txt'.");
         } catch (IOException e) {
-            System.out.println("Peringatan: Gagal menulis log transaksi ke file. " + e.getMessage());
+            struk.append("Peringatan: Gagal menulis log transaksi ke file. ").append(e.getMessage());
         }
+
+        return struk.toString();
     }
+
 }
