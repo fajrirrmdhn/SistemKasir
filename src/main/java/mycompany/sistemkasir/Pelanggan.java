@@ -7,10 +7,16 @@ public class Pelanggan implements Serializable {
 
     private String idPelanggan;
     private String namaPelanggan;
+    private String email;
 
     public Pelanggan(String idPelanggan, String namaPelanggan) {
+        this(idPelanggan, namaPelanggan, "-");
+    }
+
+    public Pelanggan(String idPelanggan, String namaPelanggan, String email) {
         this.idPelanggan = idPelanggan;
         this.namaPelanggan = namaPelanggan;
+        this.email = email;
     }
 
     public String getIdPelanggan() {
@@ -19,5 +25,9 @@ public class Pelanggan implements Serializable {
 
     public String getNamaPelanggan() {
         return namaPelanggan;
+    }
+
+    public String getEmail() {
+        return (email == null || email.trim().isEmpty()) ? "-" : email;
     }
 }

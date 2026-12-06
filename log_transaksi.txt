@@ -1,2 +1,4 @@
 Pelanggan: Perrel L Brown (CUST001) | Produk: Susu UHT | Jumlah: 2 | Total: Rp 14000
 Pelanggan: Perrel L Brown (CUST001) | Produk: Susu UHT | Jumlah: 2 | Total: Rp 14000
+Pelanggan: Perrel L Brown (CUST001) | Produk: Indomie | Jumlah: 2 | Metode: Tunai | Total: Rp 6000
+Pelanggan: Perrel L Brown (CUST001) | Produk: Indomie | Jumlah: 2 | Metode: QRIS | Total: Rp 6000

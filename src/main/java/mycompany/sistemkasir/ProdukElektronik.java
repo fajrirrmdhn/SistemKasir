@@ -9,6 +9,11 @@ public class ProdukElektronik extends Produk implements Garansi {
         this.garansi = garansi;
     }
 
+    public ProdukElektronik(String namaProduk, int hargaProduk, int stok, String garansi, String catatan, boolean aktif) {
+        super(namaProduk, hargaProduk, stok, catatan, aktif);
+        this.garansi = garansi;
+    }
+
     public String getGaransi() {
         return this.garansi;
     }

@@ -9,6 +9,11 @@ public class ProdukMakanan extends Produk implements Kedaluwarsa {
         this.exp = exp;
     }
 
+    public ProdukMakanan(String namaProduk, int hargaProduk, int stok, String exp, String catatan, boolean aktif) {
+        super(namaProduk, hargaProduk, stok, catatan, aktif);
+        this.exp = exp;
+    }
+
     public String getExp() {
         return this.exp;
     }
